@@ -1,17 +1,21 @@
-import { Component } from "@angular/core";
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { Component, OnDestroy } from "@angular/core";
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { provideTranslocoScope } from '@jsverse/transloco';
 import { MenuItem, PrimeIcons } from 'primeng/api';
 import { SidebarComponent } from "../../shared/sidebar/sidebar.component";
+import { NgClass, NgIf } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
     templateUrl: './big-excel-creator.component.html',
     styles: '',
     providers: [provideTranslocoScope({ scope: 'projects/BigExcelCreator', alias: 'projects.BigExcelCreator' })],
-    imports: [SidebarComponent, RouterOutlet]
+    imports: [SidebarComponent, RouterOutlet, NgClass, NgIf]
 })
-export class BigExcelCreatorComponent {
+export class BigExcelCreatorComponent implements OnDestroy {
   private readonly baseRoute: string = "/projects/BigExcelCreator";
+  public isAnalyzerPage = false;
+  private readonly routerSubscription: Subscription;
 
 
 
@@ -126,8 +130,21 @@ export class BigExcelCreatorComponent {
     ];
 
   constructor(public router: Router, public activatedRoute: ActivatedRoute) {
+    this.updateAnalyzerRoute(router.url);
+    this.routerSubscription = router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.updateAnalyzerRoute(event.urlAfterRedirects);
+      }
+    });
   }
 
+  private updateAnalyzerRoute(url: string): void {
+    this.isAnalyzerPage = url.includes('/projects/BigExcelCreator/analyzers/');
+  }
+
+  ngOnDestroy(): void {
+    this.routerSubscription.unsubscribe();
+  }
 
   title = 'BigExcelCreator';
 }

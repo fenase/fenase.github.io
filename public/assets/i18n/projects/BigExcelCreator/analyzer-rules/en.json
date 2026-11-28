@@ -1,0 +1,98 @@
+{
+  "common": {
+    "why": "Why it happens",
+    "fix": "How to fix it",
+    "example": "Example"
+  },
+  "categories": {
+    "property": "Property configuration",
+    "validators": "Validators",
+    "formulas": "Formulas",
+    "styles": "Styles",
+    "ranges": "Ranges"
+  },
+  "BIGEXCEL0001": {
+    "title": "Multiple Excel validators",
+    "description": "Reports a property that has more than one Excel validator attribute.",
+    "why": "Only one validation rule per generated Excel column can be written. Additional validators are omitted.",
+    "fix": "Keep one Excel validator attribute on the property. Merge the intended constraints into that validator or validate the value in application code.",
+    "example": "[ExcelIntegerValidator(1, ValidatorOperator.Between, 100)]\npublic int Quantity { get; set; }"
+  },
+  "BIGEXCEL0002": {
+    "title": "Duplicate Excel column order",
+    "description": "Reports properties that use the same <code>ExcelColumnOrder</code> value.",
+    "why": "Tied columns are ordered alphabetically by property name, which may not match the intended layout.",
+    "fix": "Assign a unique zero-based <code>ExcelColumnOrder</code> to each exported property.",
+    "example": "[ExcelColumnOrder(0)] public int Id { get; set; }\n[ExcelColumnOrder(1)] public string Name { get; set; }"
+  },
+  "BIGEXCEL0003": {
+    "title": "Duplicate Excel column name",
+    "description": "Reports properties that produce the same Excel header.",
+    "why": "Duplicate headers make generated columns ambiguous and harder to identify.",
+    "fix": "Give every exported property a unique <code>ExcelColumnName</code>.",
+    "example": "[ExcelColumnName(\"Product ID\")] public int Id { get; set; }\n[ExcelColumnName(\"Product Name\")] public string Name { get; set; }"
+  },
+  "BIGEXCEL0004": {
+    "title": "Property cannot be exported",
+    "description": "Reports a property whose type or shape cannot be written by the object sheet exporter.",
+    "why": "Sheet generation cannot convert the property into a supported Excel cell value.",
+    "fix": "Use a supported type, export a projection containing a supported property, or mark the property with <code>ExcelIgnore</code>.",
+    "example": "[ExcelIgnore]\npublic ProductDetails? Details { get; set; }"
+  },
+  "BIGEXCEL0005": {
+    "title": "Configuration on ignored property",
+    "description": "Reports configuration attributes on a property decorated with <code>ExcelIgnore</code>.",
+    "why": "Ignored properties are not written, so their column or validation configuration has no effect.",
+    "fix": "Remove unused export attributes or remove <code>ExcelIgnore</code> if the property should be exported.",
+    "example": "[ExcelIgnore]\npublic string InternalCode { get; set; }"
+  },
+  "BIGEXCEL0006": {
+    "title": "Enum text requires an enum property",
+    "description": "Reports <code>ExcelColumnType.EnumText</code> on a property whose CLR type is not an enum.",
+    "why": "Enum-text formatting is only valid for enum values.",
+    "fix": "Use an enum property, or change the column type to <code>Text</code>.",
+    "example": "[ExcelColumnType(CellDataType.EnumText)]\npublic PromotionEligibility Eligibility { get; set; }"
+  },
+  "BIGEXCEL1001": {
+    "title": "Missing second validator operand",
+    "description": "Reports integer or decimal validators that require a second operand but omit it.",
+    "why": "The attribute defaults the omitted operand to zero, which can create an unintended validation range.",
+    "fix": "Provide a value for every operand required by the selected validator operator.",
+    "example": "[ExcelIntegerValidator(1, ValidatorOperator.Between, 100)]\npublic int Quantity { get; set; }"
+  },
+  "BIGEXCEL1002": {
+    "title": "Invalid list validator source",
+    "description": "Reports a list validator whose referenced source is not enum or static string/enum data.",
+    "why": "Sheet creation cannot resolve the referenced values at runtime.",
+    "fix": "Reference an enum or a static property, field, or parameterless method that returns strings or enum values.",
+    "example": "[ExcelListValidator(typeof(Departments), nameof(Departments.DirectEmployees))]\npublic string Department { get; set; }"
+  },
+  "BIGEXCEL2001": {
+    "title": "Formula must not be empty",
+    "description": "Reports an empty formula used by validation or conditional formatting.",
+    "why": "Excel cannot apply an empty formula, and sheet generation may fail.",
+    "fix": "Provide a valid Excel formula relative to the target sheet.",
+    "example": "[ExcelConditionalFormatFormula(\"RED\", \"E2<6100\")]\npublic decimal Salary { get; set; }"
+  },
+  "BIGEXCEL2002": {
+    "title": "Conditional-format operands are invalid",
+    "description": "Reports conditional-format operators used with missing or extra operands.",
+    "why": "The writer rejects invalid conditional-format operands, so the requested formatting will not be generated.",
+    "fix": "Use the correct operand count for the selected <code>ConditionalFormattingOperator</code>.",
+    "example": "[ExcelConditionalFormatCellIs(\"RED\", ConditionalFormattingOperator.LessThan, \"540\")]\npublic double Bonus { get; set; }"
+  },
+  "BIGEXCEL3001": {
+    "title": "Style index cannot be negative",
+    "description": "Reports a negative style index passed to a style attribute.",
+    "why": "Sheet generation rejects negative style indexes.",
+    "fix": "Use a style index of zero or greater, or reference a named style.",
+    "example": "[ExcelStyleFormat(\"bold italic center\")]\npublic double Bonus { get; set; }"
+  },
+  "BIGEXCEL4001": {
+    "title": "Invalid constant sheet name or range",
+    "description": "Reports an invalid constant sheet name or workbook range.",
+    "why": "The writer will reject it or Excel may not open the generated workbook.",
+    "fix": "Use a valid sheet name and an Excel range with valid constant values.",
+    "example": "CellRange range = new(1, 2, 1, 100, \"Products\");"
+  }
+}

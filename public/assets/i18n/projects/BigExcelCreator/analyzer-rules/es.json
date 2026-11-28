@@ -1,0 +1,98 @@
+{
+  "common": {
+    "why": "Por qué sucede",
+    "fix": "Cómo corregirlo",
+    "example": "Ejemplo"
+  },
+  "categories": {
+    "property": "Configuración de propiedades",
+    "validators": "Validadores",
+    "formulas": "Fórmulas",
+    "styles": "Estilos",
+    "ranges": "Rangos"
+  },
+  "BIGEXCEL0001": {
+    "title": "Validadores de Excel múltiples",
+    "description": "Informa una propiedad que tiene más de un atributo validador de Excel.",
+    "why": "Solo se puede escribir una regla de validación por columna generada. Los validadores adicionales se omiten.",
+    "fix": "Conservá un solo atributo validador en la propiedad. Uní las restricciones en ese validador o validá en la aplicación.",
+    "example": "[ExcelIntegerValidator(1, ValidatorOperator.Between, 100)]\npublic int Quantity { get; set; }"
+  },
+  "BIGEXCEL0002": {
+    "title": "Orden de columna duplicado",
+    "description": "Informa propiedades que usan el mismo valor de <code>ExcelColumnOrder</code>.",
+    "why": "Las columnas empatadas se ordenan alfabéticamente por nombre de propiedad, lo que puede no coincidir con el diseño esperado.",
+    "fix": "Asigná un <code>ExcelColumnOrder</code> único basado en cero a cada propiedad exportada.",
+    "example": "[ExcelColumnOrder(0)] public int Id { get; set; }\n[ExcelColumnOrder(1)] public string Name { get; set; }"
+  },
+  "BIGEXCEL0003": {
+    "title": "Nombre de columna duplicado",
+    "description": "Informa propiedades que producen el mismo encabezado de Excel.",
+    "why": "Los encabezados duplicados hacen ambiguas las columnas generadas.",
+    "fix": "Dale a cada propiedad exportada un <code>ExcelColumnName</code> único.",
+    "example": "[ExcelColumnName(\"Product ID\")] public int Id { get; set; }\n[ExcelColumnName(\"Product Name\")] public string Name { get; set; }"
+  },
+  "BIGEXCEL0004": {
+    "title": "La propiedad no puede exportarse",
+    "description": "Informa una propiedad cuyo tipo o forma no puede escribir el exportador de hojas.",
+    "why": "La generación de la hoja no puede convertir la propiedad en un valor de celda admitido.",
+    "fix": "Usá un tipo admitido, exportá una proyección compatible o marcá la propiedad con <code>ExcelIgnore</code>.",
+    "example": "[ExcelIgnore]\npublic ProductDetails? Details { get; set; }"
+  },
+  "BIGEXCEL0005": {
+    "title": "Configuración en propiedad ignorada",
+    "description": "Informa atributos de configuración en una propiedad decorada con <code>ExcelIgnore</code>.",
+    "why": "Las propiedades ignoradas no se escriben, por lo que su configuración no tiene efecto.",
+    "fix": "Quitá los atributos no usados o quitá <code>ExcelIgnore</code> si la propiedad debe exportarse.",
+    "example": "[ExcelIgnore]\npublic string InternalCode { get; set; }"
+  },
+  "BIGEXCEL0006": {
+    "title": "Texto enum requiere una propiedad enum",
+    "description": "Informa <code>ExcelColumnType.EnumText</code> en una propiedad cuyo tipo CLR no es un enum.",
+    "why": "El formato de texto enum solo es válido para valores enum.",
+    "fix": "Usá una propiedad enum o cambiá el tipo de columna a <code>Text</code>.",
+    "example": "[ExcelColumnType(CellDataType.EnumText)]\npublic PromotionEligibility Eligibility { get; set; }"
+  },
+  "BIGEXCEL1001": {
+    "title": "Falta el segundo operando del validador",
+    "description": "Informa validadores enteros o decimales que requieren un segundo operando pero lo omiten.",
+    "why": "El atributo usa cero como valor predeterminado para el operando omitido, lo que puede crear un rango no deseado.",
+    "fix": "Proporcioná un valor para cada operando que requiera el operador seleccionado.",
+    "example": "[ExcelIntegerValidator(1, ValidatorOperator.Between, 100)]\npublic int Quantity { get; set; }"
+  },
+  "BIGEXCEL1002": {
+    "title": "Fuente de validador de lista inválida",
+    "description": "Informa un validador de lista cuya fuente no es un enum o datos estáticos de strings/enum.",
+    "why": "La creación de la hoja no puede resolver los valores referenciados en tiempo de ejecución.",
+    "fix": "Referenciá un enum o una propiedad, campo o método estático sin parámetros que devuelva strings o valores enum.",
+    "example": "[ExcelListValidator(typeof(Departments), nameof(Departments.DirectEmployees))]\npublic string Department { get; set; }"
+  },
+  "BIGEXCEL2001": {
+    "title": "La fórmula no puede estar vacía",
+    "description": "Informa una fórmula vacía usada por una validación o formato condicional.",
+    "why": "Excel no puede aplicar una fórmula vacía y la generación puede fallar.",
+    "fix": "Proporcioná una fórmula de Excel válida relativa a la hoja.",
+    "example": "[ExcelConditionalFormatFormula(\"RED\", \"E2<6100\")]\npublic decimal Salary { get; set; }"
+  },
+  "BIGEXCEL2002": {
+    "title": "Operandos de formato condicional inválidos",
+    "description": "Informa operadores de formato condicional usados con operandos faltantes o adicionales.",
+    "why": "El escritor rechaza operandos inválidos y no genera el formato solicitado.",
+    "fix": "Usá la cantidad correcta de operandos para el <code>ConditionalFormattingOperator</code> seleccionado.",
+    "example": "[ExcelConditionalFormatCellIs(\"RED\", ConditionalFormattingOperator.LessThan, \"540\")]\npublic double Bonus { get; set; }"
+  },
+  "BIGEXCEL3001": {
+    "title": "El índice de estilo no puede ser negativo",
+    "description": "Informa un índice de estilo negativo pasado a un atributo.",
+    "why": "La generación rechaza índices de estilo negativos.",
+    "fix": "Usá un índice de estilo cero o mayor, o referenciá un estilo nombrado.",
+    "example": "[ExcelStyleFormat(\"bold italic center\")]\npublic double Bonus { get; set; }"
+  },
+  "BIGEXCEL4001": {
+    "title": "Nombre de hoja o rango constante inválido",
+    "description": "Informa un nombre de hoja constante o rango de libro inválido.",
+    "why": "El escritor lo rechaza o Excel puede no abrir el libro generado.",
+    "fix": "Usá un nombre de hoja válido y un rango de Excel con valores constantes válidos.",
+    "example": "CellRange range = new(1, 2, 1, 100, \"Products\");"
+  }
+}

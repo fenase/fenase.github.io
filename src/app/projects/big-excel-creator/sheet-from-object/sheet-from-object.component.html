@@ -30,6 +30,14 @@
     <li [innerHTML]="t('attributes.ConditionalFormatDuplicatedValues')"></li>
   </ul>
 
+  <h3>{{ t('dataValidation') }}</h3>
+  <ul>
+    <li [innerHTML]="t('attributes.ListValidator')"></li>
+    <li [innerHTML]="t('attributes.ListFormulaValidator')"></li>
+    <li [innerHTML]="t('attributes.IntegerValidator')"></li>
+    <li [innerHTML]="t('attributes.DecimalValidator')"></li>
+  </ul>
+
   <h2 class="text-primary">{{ t('advancedOptions') }}</h2>
   <p [innerHTML]="t('advancedIntro')"></p>
   <ul>
@@ -37,6 +45,8 @@
     <li [innerHTML]="t('options.AddAutoFilter')"></li>
     <li [innerHTML]="t('options.SheetVisibility')"></li>
     <li [innerHTML]="t('options.SharedStrings')"></li>
+    <li [innerHTML]="t('options.KeepSheetOpen')"></li>
+    <li [innerHTML]="t('options.CustomColumns')"></li>
   </ul>
 
   <h2 class="text-primary">{{ t('example') }}</h2>

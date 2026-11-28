@@ -29,7 +29,14 @@ public class Product
     [ExcelColumnName("Price")]
     [ExcelColumnType(CellDataType.Number)]
     [ExcelColumnWidth(12)]
+    [ExcelDecimalValidator(0, ValidatorOperator.GreaterThan)]
     public decimal Price { get; set; }
+
+    [ExcelColumnOrder(2)]
+    [ExcelColumnName("Estado")]
+    [ExcelColumnType(CellDataType.EnumText)]
+    [ExcelListValidator(typeof(ProductStatus))]
+    public ProductStatus Status { get; set; }
 
     // Propiedad ignorada, no se incluirá en la hoja de Excel.
     [ExcelIgnore]
@@ -39,9 +46,9 @@ public class Product
 // Crear una lista de objetos con los datos a escribir en la hoja.
 var data = new List<Product>
 {
-    new Product { Id = 1, Name = "Bolígrafo", Stock = 250, Price = 1.25m, InternalCode = "PEN-001" },
-    new Product { Id = 2, Name = "Cuaderno", Stock = 120, Price = 4.50m, InternalCode = "NB-014" },
-    new Product { Id = 3, Name = "Lámpara", Stock = 45, Price = 18.75m, InternalCode = "DL-007" },
+    new Product { Id = 1, Name = "Bolígrafo", Stock = 250, Price = 1.25m, Status = ProductStatus.Available, InternalCode = "PEN-001" },
+    new Product { Id = 2, Name = "Cuaderno", Stock = 120, Price = 4.50m, Status = ProductStatus.Available, InternalCode = "NB-014" },
+    new Product { Id = 3, Name = "Lámpara", Stock = 45, Price = 18.75m, Status = ProductStatus.Discontinued, InternalCode = "DL-007" },
 };
 
 using MemoryStream stream = new();
@@ -52,4 +59,14 @@ using (BigExcelWriter excel = new(stream))
 
     // o, si querés especificar opciones adicionales, puedes usar, por ejemplo, la sobrecarga:
     excel.CreateSheetFromObject(data, "Products", useSharedStringsOnTextData: false, addAutoFilterOnFirstColumn: true);
+
+    // Mantené la hoja abierta para agregar más formato o validación de datos, y luego cerrala.
+    excel.CreateSheetFromObject(data, "Editable Products", keepSheetOpen: true);
+    excel.CloseSheet();
+}
+
+public enum ProductStatus
+{
+    Available,
+    Discontinued
 }

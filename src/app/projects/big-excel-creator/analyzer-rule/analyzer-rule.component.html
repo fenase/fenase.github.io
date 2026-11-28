@@ -1,0 +1,24 @@
+<ng-container *transloco="let t; prefix: 'projects.BigExcelCreator.analyzerRules'">
+  <div class="grid">
+    <nav class="xl:col-3 lg:col-4 md:col-5 sm:col-12 col-12 xl:w-3 lg:w-4 md:w-5 sm:w-12 w-12">
+      <app-sidebar [menuItems]="menuItems"></app-sidebar>
+    </nav>
+
+    <article class="xl:col-9 lg:col-8 md:col-7 sm:col-12 col-12">
+      <ng-container *ngIf="ruleId">
+        <h1 class="text-primary mb-2">{{ t(ruleId + '.title') }}</h1>
+        <p class="mt-0 mb-3"><span class="p-badge p-badge-info">{{ ruleId }}</span></p>
+        <p [innerHTML]="t(ruleId + '.description')"></p>
+
+        <h2 class="text-primary">{{ t('common.why') }}</h2>
+        <p [innerHTML]="t(ruleId + '.why')"></p>
+
+        <h2 class="text-primary">{{ t('common.fix') }}</h2>
+        <p [innerHTML]="t(ruleId + '.fix')"></p>
+
+        <h2 class="text-primary">{{ t('common.example') }}</h2>
+        <pre class="surface-card p-3 border-round overflow-auto"><code [innerText]="t(ruleId + '.example')"></code></pre>
+      </ng-container>
+    </article>
+  </div>
+</ng-container>

@@ -15,17 +15,24 @@
     "HeaderStyleFormat": "<code>ExcelHeaderStyleFormat</code> (a nivel de clase) aplica un estilo nombrado a toda la fila de encabezado.",
     "ConditionalFormatFormula": "<code>ExcelConditionalFormatFormula</code> aplica formato condicional basado en una expresión de fórmula.",
     "ConditionalFormatCellIs": "<code>ExcelConditionalFormatCellIs</code> aplica formato condicional basado en comparaciones de valores de celdas (igual, entre, mayor que, etc.).",
-    "ConditionalFormatDuplicatedValues": "<code>ExcelConditionalFormatDuplicatedValues</code> resalta celdas que contienen valores duplicados dentro de la columna."
+    "ConditionalFormatDuplicatedValues": "<code>ExcelConditionalFormatDuplicatedValues</code> resalta celdas que contienen valores duplicados dentro de la columna.",
+    "ListValidator": "<code>ExcelListValidator</code> agrega una validación de lista a partir de valores literales, un enum o un miembro estático.",
+    "ListFormulaValidator": "<code>ExcelListFormulaValidator</code> agrega una validación de lista obtenida desde una fórmula de Excel.",
+    "IntegerValidator": "<code>ExcelIntegerValidator</code> agrega una validación entera por rango o comparación.",
+    "DecimalValidator": "<code>ExcelDecimalValidator</code> agrega una validación decimal por rango o comparación."
   },
   "styling": "Estilos",
   "conditionalFormatting": "Formato Condicional",
+  "dataValidation": "Validación de Datos",
   "advancedOptions": "Opciones Avanzadas",
   "advancedIntro": "El método <code>CreateSheetFromObject</code> soporta varios parámetros opcionales para mayor flexibilidad:",
   "options": {
     "WriteHeaderRow": "<code>writeHeaderRow</code> (por defecto: <code>true</code>) controla si los encabezados de columna se escriben como la primera fila.",
     "AddAutoFilter": "<code>addAutoFilterOnFirstColumn</code> (por defecto: <code>false</code>) añade automáticamente un autofiltro a la fila de encabezado para filtrado interactivo.",
     "SheetVisibility": "<code>sheetState</code> permite controlar la visibilidad de la hoja: <code>Visible</code>, <code>Hidden</code> o <code>VeryHidden</code>.",
-    "SharedStrings": "<code>useSharedStringsOnTextData</code> (por defecto: <code>false</code>) reduce el tamaño del archivo deduplicando valores de texto entre hojas."
+    "SharedStrings": "<code>useSharedStringsOnTextData</code> (por defecto: <code>false</code>) reduce el tamaño del archivo deduplicando valores de texto entre hojas.",
+    "KeepSheetOpen": "<code>keepSheetOpen</code> (por defecto: <code>false</code>) mantiene la hoja abierta para modificaciones adicionales; se debe llamar <code>CloseSheet()</code> explícitamente cuando está habilitado.",
+    "CustomColumns": "<code>columns</code> permite proporcionar explícitamente un <code>IList&lt;Column&gt;</code> en lugar de generar las columnas a partir de las propiedades."
   },
   "example": "Ejemplo",
   "exampleDesc": "A continuación se muestra un ejemplo completo que demuestra decoración de propiedades, orden de columnas personalizado, ocultamiento de columnas y formato condicional aplicado a un inventario de productos simple:"

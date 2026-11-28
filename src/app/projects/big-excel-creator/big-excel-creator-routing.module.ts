@@ -15,8 +15,13 @@ import { StylingComponent } from './styling/styling.component';
 import { StylingComponent as StylingDetailsComponent } from './styling/styling/styling.component';
 import { SheetFromObjectComponent } from './sheet-from-object/sheet-from-object.component';
 import { UsageComponent } from './usage/usage.component';
+import { AnalyzerRuleComponent } from './analyzer-rule/analyzer-rule.component';
 
 const routes: Routes = [
+  {
+    path: 'analyzers/:ruleId',
+    component: AnalyzerRuleComponent,
+  },
   {
     path: '',
     component: BigExcelCreatorComponent,
