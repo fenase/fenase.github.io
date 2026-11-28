@@ -50,6 +50,7 @@
     "esbuild@0.25.12": true,
     "lmdb@3.2.6": true,
     "msgpackr-extract@3.0.4": true,
-    "@parcel/watcher@2.6.0": true
+    "@parcel/watcher@2.6.0": true,
+    "msgpackr@1.12.1": true
   }
 }
