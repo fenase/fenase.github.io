@@ -14,7 +14,7 @@
             <tr>
               <th class="text-left pr-3">{{ t('common.code') }}</th>
               <td>
-                <a [href]="'https://github.com/fenase/BigExcelCreator/tree/main/BigExcelCreator.Analyzers/Rules/' + ruleMetadata.sourcePath"
+                <a [href]="getRuleSourceUrl(ruleMetadata.sourcePath)"
                   target="_blank" rel="noopener noreferrer">{{ ruleMetadata.analyzer }}</a>
               </td>
             </tr>

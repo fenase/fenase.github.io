@@ -7,6 +7,10 @@ import { MenuItem, PrimeIcons } from 'primeng/api';
 import { SidebarComponent } from '../../../shared/sidebar/sidebar.component';
 import { CodeExampleComponent } from '../../../shared/code-example/code-example.component';
 
+const REPOSITORY_ROOT: string = 'https://github.com/fenase/BigExcelCreator';
+const REPOSITORY_BRANCH: string = '3.5'; // Temporary branch util version 3.5 is released; this will be changed to 'main' once the release is done.
+const RULES_PATH: string = 'BigExcelCreator.Analyzers/Rules/';
+
 @Component({
   selector: 'app-analyzer-rule',
   templateUrl: './analyzer-rule.component.html',
@@ -84,6 +88,10 @@ export class AnalyzerRuleComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+  }
+
+  public getRuleSourceUrl(sourcePath: string): string {
+    return `${REPOSITORY_ROOT}/tree/${REPOSITORY_BRANCH}/${RULES_PATH}${sourcePath}`;
   }
 
   private ruleItem(ruleId: string): MenuItem {
