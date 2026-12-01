@@ -1,0 +1,102 @@
+{
+  "common": {
+    "why": "Por qué ocurre",
+    "fix": "Corrección",
+    "example": "Ejemplo",
+    "id": "ID",
+    "severity": "Gravedad",
+    "enabled": "Habilitado",
+    "category": "Categoría",
+    "code": "Analizador",
+    "yes": "Sí",
+    "description": "Descripción",
+    "problem": "Problema",
+    "howToFix": "Cómo corregir las infracciones",
+    "exampleViolation": "Ejemplo de infracción"
+  },
+  "categories": {
+    "property": "Configuración de propiedades",
+    "validators": "Validaciones",
+    "formulas": "Fórmulas",
+    "styles": "Estilos",
+    "ranges": "Rangos"
+  },
+  "BIGEXCEL0001": {
+    "title": "Más de un validador de Excel",
+    "description": "Se detecta cuando una propiedad tiene más de un atributo validador de Excel.",
+    "why": "BigExcelCreator solo puede escribir una regla de validación por columna. Si una propiedad tiene varios validadores, los adicionales se omiten.",
+    "fix": "Dejá un solo atributo validador en la propiedad. Si necesitás más de una condición, combiná las restricciones en ese validador o validá el dato en tu aplicación."
+  },
+  "BIGEXCEL0002": {
+    "title": "Orden de columna repetido",
+    "description": "Se detecta cuando dos propiedades usan el mismo valor de <code>ExcelColumnOrder</code>.",
+    "why": "Cuando dos columnas tienen el mismo orden, se acomodan alfabéticamente por nombre de propiedad. Puede que ese no sea el orden que buscabas.",
+    "fix": "Asignale a cada propiedad exportada un valor único de <code>ExcelColumnOrder</code>. La numeración empieza en cero."
+  },
+  "BIGEXCEL0003": {
+    "title": "Nombre de columna repetido",
+    "description": "Se detecta cuando dos propiedades terminan con el mismo encabezado en Excel.",
+    "why": "Si dos columnas tienen el mismo encabezado, cuesta distinguirlas en la hoja generada.",
+    "fix": "Usá un <code>ExcelColumnName</code> distinto para cada propiedad exportada."
+  },
+  "BIGEXCEL0004": {
+    "title": "Propiedad que no se puede exportar",
+    "description": "Se detecta cuando una propiedad pública es un indizador o no tiene getter.",
+    "why": "El exportador no puede leer el valor de un indizador ni de una propiedad sin getter.",
+    "fix": "Reemplazá el indizador por propiedades normales, agregá un getter o marcá la propiedad con <code>ExcelIgnore</code> si no debe exportarse."
+  },
+  "BIGEXCEL0005": {
+    "title": "Configuración en una propiedad ignorada",
+    "description": "Se detecta cuando una propiedad marcada con <code>ExcelIgnore</code> también tiene atributos de configuración para Excel.",
+    "why": "La propiedad se ignora al generar la hoja, así que su nombre de columna, formato o validación no se aplica.",
+    "fix": "Si querés exportar la propiedad, quitá <code>ExcelIgnore</code>. Si no, quitá los atributos de configuración que no se van a usar."
+  },
+  "BIGEXCEL0006": {
+    "title": "EnumText requiere una propiedad de tipo enum",
+    "description": "Se detecta cuando se usa <code>ExcelColumnType.EnumText</code> en una propiedad que no es de tipo enum.",
+    "why": "El tipo de celda <code>EnumText</code> solo se puede usar con valores enum.",
+    "fix": "Usá una propiedad de tipo enum o cambiá el tipo de celda a <code>Text</code>."
+  },
+  "BIGEXCEL1001": {
+    "title": "Falta el segundo operando del validador",
+    "description": "Se detecta cuando un validador entero o decimal usa <code>Between</code> o <code>NotBetween</code> sin indicar el segundo valor.",
+    "why": "Si falta el segundo valor, el atributo usa cero por defecto y el rango de validación puede no ser el esperado.",
+    "fix": "Indicá el segundo valor con el parámetro <code>secondOperand</code>."
+  },
+  "BIGEXCEL1002": {
+    "title": "Origen no válido para la lista de validación",
+    "description": "Se detecta cuando el origen de <code>ExcelListValidator</code> no es un enum ni un miembro estático válido.",
+    "why": "Al crear la hoja, BigExcelCreator no puede obtener los valores de la fuente indicada.",
+    "fix": "Usá un enum o un campo, propiedad o método estático sin parámetros que devuelva una colección de strings o valores enum."
+  },
+  "BIGEXCEL2001": {
+    "title": "La fórmula no puede estar vacía",
+    "description": "Se detecta cuando una fórmula de validación o formato condicional está vacía.",
+    "why": "Excel no puede aplicar una fórmula vacía y la creación de la hoja puede fallar.",
+    "fix": "Escribí una fórmula de Excel válida para la regla que querés aplicar."
+  },
+  "BIGEXCEL2002": {
+    "title": "Operandos no válidos en el formato condicional",
+    "description": "Se detecta cuando una regla de formato condicional tiene un valor vacío o le falta el segundo valor requerido.",
+    "why": "BigExcelCreator descarta la regla si los valores no coinciden con el operador, así que el formato no se aplica en Excel.",
+    "fix": "Para <code>Between</code> y <code>NotBetween</code>, indicá los dos valores de comparación."
+  },
+  "BIGEXCEL3001": {
+    "title": "El índice de estilo no puede ser negativo",
+    "description": "Se detecta cuando un atributo de formato usa un índice de estilo menor que cero.",
+    "why": "BigExcelCreator no acepta índices de estilo negativos y los rechaza al crear la hoja.",
+    "fix": "Usá un índice igual o mayor que cero, o aplicá un estilo por nombre."
+  },
+  "BIGEXCEL4001": {
+    "title": "Nombre de hoja o rango no válido",
+    "description": "Se detecta cuando un nombre de hoja o rango constante no cumple con el formato que admite Excel.",
+    "why": "BigExcelCreator puede rechazar el valor y, en algunos casos, Excel no podrá abrir el archivo generado.",
+    "fix": "Usá un nombre de hoja permitido y referencias de celdas, filas o columnas válidas."
+  },
+  "severity": {
+    "error": "Error",
+    "warning": "Advertencia",
+    "info": "Información"
+  },
+  "category": "Uso"
+}
