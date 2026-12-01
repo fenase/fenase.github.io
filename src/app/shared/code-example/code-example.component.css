@@ -14,3 +14,18 @@ pre {
   border-radius: 4px;
 }
 
+:host ::ng-deep .hljs-ln-code.diagnostic-error {
+  text-decoration: underline wavy #dc2626;
+  text-underline-offset: 3px;
+}
+
+:host ::ng-deep .hljs-ln-code.diagnostic-warning {
+  text-decoration: underline wavy #16a34a;
+  text-underline-offset: 3px;
+}
+
+:host ::ng-deep .hljs-ln-code.diagnostic-info {
+  text-decoration: underline wavy #6b7280;
+  text-underline-offset: 3px;
+}
+

@@ -1,4 +1,12 @@
-<pre *ngIf="example; else skeleton" [highlight]="example" [language]="language"></pre>
+<div #codeHost>
+  <ng-container *ngIf="example; else skeleton">
+    <pre *ngIf="diagnosticSeverity && diagnosticLine; else plainCode"
+      [highlight]="example" [language]="language" lineNumbers></pre>
+    <ng-template #plainCode>
+      <pre [highlight]="example" [language]="language"></pre>
+    </ng-template>
+  </ng-container>
+</div>
 
 <ng-template #skeleton>
   <p-skeleton height="20em" />

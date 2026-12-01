@@ -57,8 +57,8 @@ using (BigExcelWriter excel = new(stream))
     // Crea una nueva hoja a partir de la lista de objetos usando los atributos en la clase.
     excel.CreateSheetFromObject(data, "Products");
 
-    // o, si querés especificar opciones adicionales, puedes usar, por ejemplo, la sobrecarga:
-    excel.CreateSheetFromObject(data, "Products", useSharedStringsOnTextData: false, addAutoFilterOnFirstColumn: true);
+    // Crea otra hoja para mostrar distintas opciones.
+    excel.CreateSheetFromObject(data, "Productos filtrados", useSharedStringsOnTextData: false, addAutoFilterOnFirstColumn: true);
 
     // Mantené la hoja abierta para agregar más formato o validación de datos, y luego cerrala.
     excel.CreateSheetFromObject(data, "Editable Products", keepSheetOpen: true);

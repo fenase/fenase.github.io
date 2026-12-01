@@ -57,8 +57,8 @@ using (BigExcelWriter excel = new(stream))
     // Create a new sheet from the object list using the type's property attributes.
     excel.CreateSheetFromObject(data, "Products");
 
-    // or, if you want to specify additional options, you can, for example use the overload:
-    excel.CreateSheetFromObject(data, "Products", useSharedStringsOnTextData: false, addAutoFilterOnFirstColumn: true);
+    // Create another sheet to show a different set of options.
+    excel.CreateSheetFromObject(data, "Filtered Products", useSharedStringsOnTextData: false, addAutoFilterOnFirstColumn: true);
 
     // Keep the sheet open to add more formatting or data validation, then close it explicitly.
     excel.CreateSheetFromObject(data, "Editable Products", keepSheetOpen: true);

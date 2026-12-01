@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { MenuItem, PrimeIcons } from 'primeng/api';
 import { SidebarComponent } from '../../../shared/sidebar/sidebar.component';
+import { CodeExampleComponent } from '../../../shared/code-example/code-example.component';
 
 @Component({
   selector: 'app-analyzer-rule',
@@ -15,11 +16,28 @@ import { SidebarComponent } from '../../../shared/sidebar/sidebar.component';
       { scope: 'projects/BigExcelCreator', alias: 'projects.BigExcelCreator' }
     )
   ],
-  imports: [NgIf, TranslocoDirective, SidebarComponent]
+  imports: [NgIf, TranslocoDirective, SidebarComponent, CodeExampleComponent]
 })
 export class AnalyzerRuleComponent implements OnDestroy {
   public ruleId = '';
+  public metadata?: AnalyzerMetadata;
   private readonly subscription: Subscription;
+
+  // Source links target main; analyzer folders may not appear there until the analyzer changes are published.
+  private readonly ruleMetadata: Record<string, AnalyzerMetadata> = {
+    BIGEXCEL0001: { severity: 'error', line: 7, analyzer: 'MultipleExcelValidatorsAnalyzer', sourcePath: 'PropertyConfiguration/MultipleExcelValidators' },
+    BIGEXCEL0002: { severity: 'warning', line: 6, analyzer: 'DuplicateColumnOrderAnalyzer', sourcePath: 'PropertyConfiguration/DuplicateColumnOrder' },
+    BIGEXCEL0003: { severity: 'warning', line: 6, analyzer: 'DuplicateColumnNameAnalyzer', sourcePath: 'PropertyConfiguration/DuplicateColumnName' },
+    BIGEXCEL0004: { severity: 'error', line: 3, analyzer: 'UnexportablePropertyAnalyzer', sourcePath: 'PropertyConfiguration/UnexportableProperty' },
+    BIGEXCEL0005: { severity: 'info', line: 6, analyzer: 'IgnoredPropertyOptionsAnalyzer', sourcePath: 'PropertyConfiguration/IgnoredPropertyOptions' },
+    BIGEXCEL0006: { severity: 'error', line: 6, analyzer: 'EnumTextPropertyTypeAnalyzer', sourcePath: 'PropertyConfiguration/EnumTextPropertyType' },
+    BIGEXCEL1001: { severity: 'warning', line: 6, analyzer: 'MissingSecondOperandAnalyzer', sourcePath: 'Validators/MissingSecondOperand' },
+    BIGEXCEL1002: { severity: 'error', line: 11, analyzer: 'InvalidListValidatorSourceAnalyzer', sourcePath: 'Validators/InvalidListValidatorSource' },
+    BIGEXCEL2001: { severity: 'error', line: 5, analyzer: 'EmptyFormulaAnalyzer', sourcePath: 'Formulas/EmptyFormula' },
+    BIGEXCEL2002: { severity: 'error', line: 6, analyzer: 'InvalidConditionalFormatOperandsAnalyzer', sourcePath: 'Formulas/InvalidConditionalFormatOperands' },
+    BIGEXCEL3001: { severity: 'error', line: 6, analyzer: 'NegativeStyleIndexAnalyzer', sourcePath: 'Styles/NegativeStyleIndex' },
+    BIGEXCEL4001: { severity: 'error', line: 5, analyzer: 'InvalidConstantRangeAnalyzer', sourcePath: 'Ranges/InvalidConstantRange' },
+  };
 
   public readonly menuItems: MenuItem[] = [
     {
@@ -60,6 +78,7 @@ export class AnalyzerRuleComponent implements OnDestroy {
   constructor(route: ActivatedRoute) {
     this.subscription = route.paramMap.subscribe(params => {
       this.ruleId = params.get('ruleId') ?? '';
+      this.metadata = this.ruleMetadata[this.ruleId];
     });
   }
 
@@ -75,4 +94,11 @@ export class AnalyzerRuleComponent implements OnDestroy {
       routerLinkActiveOptions: { exact: true },
     };
   }
+}
+
+interface AnalyzerMetadata {
+  severity: 'error' | 'warning' | 'info';
+  line: number;
+  analyzer: string;
+  sourcePath: string;
 }
